@@ -1,0 +1,234 @@
+{
+  "name": "bitmeex-mentor",
+  "displayName": "Bitmeex-mentor",
+  "description": "An intelligent programming assistant that provides code explanation, automated debugging, and AI-driven optimizations directly within VS Code.",
+  "version": "1.0.0",
+  "publisher": "shubham-kumar",
+  "author": "Shubham Kumar",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/shubham-kumar/bitmeex-mentor"
+  },
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Programming Languages",
+    "Linters",
+    "Education",
+    "Other"
+  ],
+  "keywords": [
+    "AI",
+    "code explanation",
+    "debugging",
+    "code review",
+    "gemini",
+    "python",
+    "mentor"
+  ],
+  "icon": "assets/icon.png",
+  "galleryBanner": {
+    "color": "#0D1117",
+    "theme": "dark"
+  },
+  "activationEvents": [],
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "bitmeex.explainCode",
+        "title": "Explain Code",
+        "category": "Bitmeex Mentor",
+        "icon": "$(lightbulb)"
+      },
+      {
+        "command": "bitmeex.explainError",
+        "title": "Explain Error",
+        "category": "Bitmeex Mentor",
+        "icon": "$(bug)"
+      },
+      {
+        "command": "bitmeex.suggestFix",
+        "title": "Suggest Fix",
+        "category": "Bitmeex Mentor",
+        "icon": "$(tools)"
+      },
+      {
+        "command": "bitmeex.optimizeCode",
+        "title": "Optimize Code",
+        "category": "Bitmeex Mentor",
+        "icon": "$(rocket)"
+      },
+      {
+        "command": "bitmeex.findBugs",
+        "title": "Find Bugs",
+        "category": "Bitmeex Mentor",
+        "icon": "$(search)"
+      },
+      {
+        "command": "bitmeex.complexityAnalysis",
+        "title": "Complexity Analysis",
+        "category": "Bitmeex Mentor",
+        "icon": "$(graph)"
+      },
+      {
+        "command": "bitmeex.generateDocs",
+        "title": "Generate Documentation",
+        "category": "Bitmeex Mentor",
+        "icon": "$(book)"
+      },
+      {
+        "command": "bitmeex.hindiExplain",
+        "title": "Explain in Hindi",
+        "category": "Bitmeex Mentor",
+        "icon": "$(comment)"
+      },
+      {
+        "command": "bitmeex.interviewQuestions",
+        "title": "Generate Interview Questions",
+        "category": "Bitmeex Mentor",
+        "icon": "$(mortar-board)"
+      },
+      {
+        "command": "bitmeex.openPanel",
+        "title": "Open Bitmeex Mentor Panel",
+        "category": "Bitmeex Mentor",
+        "icon": "$(robot)"
+      }
+    ],
+    "menus": {
+      "editor/context": [
+        {
+          "submenu": "bitmeex.submenu",
+          "group": "bitmeex@1",
+          "when": "editorHasSelection || editorFocus"
+        }
+      ],
+      "bitmeex.submenu": [
+        {
+          "command": "bitmeex.explainCode",
+          "group": "1_explain@1"
+        },
+        {
+          "command": "bitmeex.explainError",
+          "group": "1_explain@2"
+        },
+        {
+          "command": "bitmeex.suggestFix",
+          "group": "2_fix@1"
+        },
+        {
+          "command": "bitmeex.optimizeCode",
+          "group": "2_fix@2"
+        },
+        {
+          "command": "bitmeex.findBugs",
+          "group": "2_fix@3"
+        },
+        {
+          "command": "bitmeex.complexityAnalysis",
+          "group": "3_analyze@1"
+        },
+        {
+          "command": "bitmeex.generateDocs",
+          "group": "3_analyze@2"
+        },
+        {
+          "command": "bitmeex.hindiExplain",
+          "group": "4_extra@1"
+        },
+        {
+          "command": "bitmeex.interviewQuestions",
+          "group": "4_extra@2"
+        }
+      ]
+    },
+    "submenus": [
+      {
+        "id": "bitmeex.submenu",
+        "label": "Bitmeex Mentor 🤖"
+      }
+    ],
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "bitmeex-sidebar",
+          "title": "Bitmeex Mentor",
+          "icon": "assets/sidebar-icon.svg"
+        }
+      ]
+    },
+    "views": {
+      "bitmeex-sidebar": [
+        {
+          "type": "webview",
+          "id": "bitmeex.sidePanel",
+          "name": "Bitmeex Mentor",
+          "icon": "assets/sidebar-icon.svg"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "Bitmeex Mentor",
+      "properties": {
+        "bitmeex.language": {
+          "type": "string",
+          "default": "auto",
+          "enum": ["auto", "python", "javascript", "typescript", "java", "cpp", "sql"],
+          "description": "Default programming language for analysis."
+        },
+        "bitmeex.cacheEnabled": {
+          "type": "boolean",
+          "default": true,
+          "description": "Enable client-side response caching."
+        },
+        "bitmeex.timeoutMs": {
+          "type": "number",
+          "default": 30000,
+          "description": "Request timeout in milliseconds."
+        }
+      }
+    },
+    "keybindings": [
+      {
+        "command": "bitmeex.explainCode",
+        "key": "ctrl+shift+e",
+        "mac": "cmd+shift+e",
+        "when": "editorTextFocus"
+      },
+      {
+        "command": "bitmeex.findBugs",
+        "key": "ctrl+shift+b",
+        "mac": "cmd+shift+b",
+        "when": "editorTextFocus"
+      },
+      {
+        "command": "bitmeex.openPanel",
+        "key": "ctrl+shift+m",
+        "mac": "cmd+shift+m"
+      }
+    ]
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "lint": "eslint src --ext ts",
+    "package": "vsce package",
+    "publish": "vsce publish"
+  },
+  "dependencies": {
+    "axios": "^1.7.2"
+  },
+  "devDependencies": {
+    "@types/node": "^20.14.0",
+    "@types/vscode": "^1.85.0",
+    "@typescript-eslint/eslint-plugin": "^7.0.0",
+    "@typescript-eslint/parser": "^7.0.0",
+    "eslint": "^8.57.0",
+    "typescript": "^5.4.5",
+    "@vscode/vsce": "^2.26.1"
+  }
+}
